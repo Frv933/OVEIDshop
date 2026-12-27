@@ -859,7 +859,7 @@ function finIntro(){intro.classList.add("fin");setTimeout(entrer,400)}
 // adresse du service qui reçoit les inscriptions (Formspree, Brevo…) : à remplir
 const INSCRIPTION="https://formspree.io/f/xoewyyzg";
 let entre=false;
-function entrer(){if(entre)return;entre=true;document.activeElement.blur();go("home");$("#intro").remove();try{if(localStorage.getItem("mode-oveid"))document.documentElement.classList.add("noir")}catch(e){}}
+function entrer(){if(entre)return;entre=true;document.activeElement.blur();go("home");$("#intro").remove();window.pixels?.();try{if(localStorage.getItem("mode-oveid"))document.documentElement.classList.add("noir")}catch(e){}}
 let parti=false;
 // mot de passe de la boutique : à changer ici
 const MOT_DE_PASSE="933";
@@ -1020,6 +1020,34 @@ addEventListener("touchmove",e=>{
  const haut=el.scrollTop<=0,bas=el.scrollTop+el.clientHeight>=el.scrollHeight-1;
  if((dy>0&&haut)||(dy<0&&bas))e.preventDefault();
 },{passive:false});})();
+</script>
+<script>
+{// transition en pixels à l’entrée dans la boutique
+window.pixels=()=>{
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const c=document.createElement("canvas"),T=28,w=c.width=innerWidth,h=c.height=innerHeight,x=c.getContext("2d");
+ c.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none";
+ const l=[];for(let i=0;i<w;i+=T)for(let j=0;j<h;j+=T)l.push([i,j]);l.sort(()=>Math.random()-.5);
+ document.body.append(c);x.fillStyle="#1F3BD1";l.forEach(p=>x.fillRect(p[0],p[1],T,T));
+ let n=0,d;const pas=t=>{d??=t;const f=Math.min(l.length,Math.floor((t-d)/450*l.length));
+  for(;n<f;n++)x.clearRect(l[n][0],l[n][1],T,T);
+  if(n<l.length)requestAnimationFrame(pas);else c.remove()};
+ requestAnimationFrame(pas);
+};}
+</script>
+<script>
+{// accueil : zoom avant en entrant, zoom arrière en sortant (jamais à la saisie du code)
+const suite=go;
+go=n=>{
+ const avant=vue;suite(n);
+ const entre=n=="home"&&avant!="home",sort=n!="home"&&avant=="home";
+ if(!entre&&!sort||document.getElementById("intro")||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ document.querySelectorAll("#titrecol,#grid,#fincol,footer,#v,#acc").forEach(el=>{
+  if(!el.offsetHeight)return;
+  el.style.transformOrigin=`50% ${innerHeight/2-el.getBoundingClientRect().top}px`;
+  el.animate([{opacity:0,scale:entre?.88:1.12},{opacity:1,scale:1}],{duration:650,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"});
+ });
+};}
 </script>
 </body>
 </html>
