@@ -1,6 +1,7 @@
 // Crée la page de paiement Stripe à partir du panier.
 // La clé secrète se met dans Netlify (variable STRIPE_SECRET_KEY), jamais dans ce fichier.
 const ARTICLES = ["THE933", "THE933 Ovale"];
+const PHOTOS = { "THE933": "/the933.jpg", "THE933 Ovale": "/the933-ovale.jpg" };
 const TAILLES = ["XS", "S", "M", "L", "XL", "XXL"];
 const PRIX = 2999, LIVRAISON = 300; // en centimes
 
@@ -30,6 +31,7 @@ export default async (req) => {
     f.set(`${l}[price_data][currency]`, "eur");
     f.set(`${l}[price_data][unit_amount]`, PRIX);
     f.set(`${l}[price_data][product_data][name]`, `${a.id} - taille ${a.taille}`);
+    f.set(`${l}[price_data][product_data][images][0]`, site + PHOTOS[a.id]);
     f.set(`${l}[quantity]`, a.q);
   });
 
