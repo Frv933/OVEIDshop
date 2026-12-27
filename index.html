@@ -452,6 +452,9 @@ html body header::before,html:not(.blanc) body header::before{display:none!impor
 html body #v .ya>.av{display:flex;width:100%;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 html body #v .ya>.av::-webkit-scrollbar{display:none}
 html body #v .ya>.av>img{flex:0 0 100%;width:100%;max-width:100%;height:auto;scroll-snap-align:center;scroll-snap-stop:always}
+/* écran du mot de passe : rien ne dépasse, même clavier ouvert */
+html:has(#intro),body:has(#intro){overflow:hidden!important;background:#F5F1E8!important}
+body:has(#intro)>:not(#intro){visibility:hidden!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
