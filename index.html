@@ -454,7 +454,7 @@ html body #v .ya>.av::-webkit-scrollbar{display:none}
 html body #v .ya>.av>img{flex:0 0 100%;width:100%;max-width:100%;height:auto;scroll-snap-align:center;scroll-snap-stop:always}
 /* écran du mot de passe : rien ne dépasse, même clavier ouvert */
 html:has(#intro),body:has(#intro){overflow:hidden!important;background:#F5F1E8!important}
-body:has(#intro)>:not(#intro){visibility:hidden!important}
+body:has(#intro)>:not(#intro):not(#secret){visibility:hidden!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -864,7 +864,7 @@ let parti=false;
 // mot de passe de la boutique : à changer ici
 const MOT_DE_PASSE="933";
 // message caché : code secret, texte modifiable ici
-const CODES_SECRETS=["305","2006","2004","200406"];
+const CODES_SECRETS=["200406"];
 const MESSAGE=[
  "Mya,",
  "Si tu lis ce message, c’est que tu as trouvé mon petit secret. Je voulais te laisser quelques mots ici, au cœur de ce que je construis.",
@@ -890,6 +890,10 @@ function messageSecret(){
  const suite=[...m.children].filter(e=>e!==monte);
  suite.forEach(e=>e.style.visibility="hidden");
  m.style.overflow="hidden";document.body.appendChild(m);
+ let fini=false;
+ const montrer=()=>{if(fini)return;fini=true;m.style.overflow="auto";suite.forEach(e=>e.style.visibility="")};
+ setTimeout(montrer,7000);
+ try{
  const A=intro.querySelector("img").getBoundingClientRect(),B=monte.getBoundingClientRect();
  const depart=`translate(${A.left+A.width/2-B.left-B.width/2}px,${A.top+A.height/2-B.top-B.height/2}px) scale(${A.width/B.width})`;
  monte.animate([
@@ -900,12 +904,13 @@ function messageSecret(){
   m.style.overflow="auto";
   // arrivé en haut, il tourne vite
   logo.getAnimations().forEach(t=>t.updatePlaybackRate(3));
-  suite.forEach(e=>{e.style.visibility="";e.animate([{opacity:0},{opacity:1}],{duration:900})});
+  montrer();suite.forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:900}));
  };
+ }catch(e){montrer()}
 }
 const partir=()=>{if(parti)return;
  const champ=$("#m0");
- if(CODES_SECRETS.includes(champ.value.trim())){champ.value="";$("#m1").textContent="";champ.blur();messageSecret();return}
+ if(CODES_SECRETS.includes(champ.value.replace(/[\s\/.\-]/g,""))){champ.value="";$("#m1").textContent="";champ.blur();messageSecret();return}
  if(champ.value.trim()!==MOT_DE_PASSE){$("#m1").textContent=champ.value?"Mot de passe incorrect":"Entre le mot de passe";champ.focus();return}
  parti=true;document.activeElement.blur();tourne()};
 intro.querySelector("img").onclick=partir;
