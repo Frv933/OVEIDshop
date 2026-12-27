@@ -559,7 +559,8 @@ document.addEventListener("click",async e=>{
  const m=$("#m-payer");b.disabled=true;m.textContent="Ouverture du paiement…";
  try{
   const r=await fetch("/.netlify/functions/paiement",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({panier:cart.map(a=>({id:P[a.p||0].id,taille:a.t,q:a.q}))})});
-  const d=await r.json();if(!r.ok||!d.url)throw 0;location.href=d.url;
+  const d=await r.json();if(!r.ok||!d.url)throw 0;try{sessionStorage.setItem("retour-oveid","1")}catch(x){}
+  location.href=d.url;
  }catch(x){b.disabled=false;m.textContent="Paiement indisponible pour le moment"}
 });
 function reserver(total){
@@ -895,6 +896,17 @@ const partir=()=>{if(parti)return;
  parti=true;document.activeElement.blur();tourne()};
 intro.querySelector("img").onclick=partir;
 $("#porte").onsubmit=e=>{e.preventDefault();partir()};
+// retour depuis Stripe : on revient au panier, sans repasser par l’entrée
+(()=>{
+ const paye=new URLSearchParams(location.search).get("paiement")=="ok";
+ let retour=false;try{retour=!!sessionStorage.getItem("retour-oveid");sessionStorage.removeItem("retour-oveid")}catch(x){}
+ if(!retour)return;
+ parti=true;entrer();
+ if(paye){cart=[];save();history.replaceState(null,"",location.pathname);open("<p>Merci pour ta commande !</p>")}
+ else go("panier");
+})();
+// retour avec le bouton du navigateur : on réactive « Par carte »
+addEventListener("pageshow",e=>{const b=$("#payer");if(e.persisted&&b){b.disabled=false;$("#m-payer").textContent="";try{sessionStorage.removeItem("retour-oveid")}catch(x){}}});
 </script>
 <div id="barre" aria-hidden="true" hidden><i></i></div>
 <script>
