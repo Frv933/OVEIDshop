@@ -3,7 +3,7 @@
 const ARTICLES = ["THE933", "THE933 Ovale"];
 const PHOTOS = { "THE933": "/the933.jpg", "THE933 Ovale": "/the933-ovale.jpg" };
 const TAILLES = ["XS", "S", "M", "L", "XL", "XXL"];
-const PRIX = 1999, LIVRAISON = 300; // en centimes
+const PRIX = 1999, LIVRAISON = 300; // en centimes, livraison par t-shirt
 
 const repondre = (data, status = 200) => Response.json(data, { status });
 
@@ -15,15 +15,17 @@ export default async (req) => {
     a && ARTICLES.includes(a.id) && TAILLES.includes(a.taille) && Number.isInteger(a.q) && a.q > 0 && a.q <= 10);
   if (!valide) return repondre({ erreur: "Panier invalide" }, 400);
 
+  const nombre = panier.reduce((n, a) => n + a.q, 0);
   const site = new URL(req.url).origin;
   const f = new URLSearchParams({
     mode: "payment",
     success_url: site + "/?paiement=ok",
     cancel_url: site + "/",
     "phone_number_collection[enabled]": "true",
+    "shipping_address_collection[allowed_countries][0]": "FR",
     "shipping_options[0][shipping_rate_data][type]": "fixed_amount",
     "shipping_options[0][shipping_rate_data][display_name]": "Livraison sur place",
-    "shipping_options[0][shipping_rate_data][fixed_amount][amount]": LIVRAISON,
+    "shipping_options[0][shipping_rate_data][fixed_amount][amount]": LIVRAISON * nombre,
     "shipping_options[0][shipping_rate_data][fixed_amount][currency]": "eur",
   });
   panier.forEach((a, i) => {
