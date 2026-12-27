@@ -3,7 +3,7 @@
 const ARTICLES = ["THE933", "THE933 Ovale"];
 const PHOTOS = { "THE933": "/the933.jpg", "THE933 Ovale": "/the933-ovale.jpg" };
 const TAILLES = ["XS", "S", "M", "L", "XL", "XXL"];
-const PRIX = 1699, LIVRAISON = 300; // en centimes
+const PRIX = 1999, LIVRAISON = 300; // en centimes
 
 const repondre = (data, status = 200) => Response.json(data, { status });
 
