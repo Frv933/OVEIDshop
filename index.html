@@ -709,7 +709,7 @@ function chercher(q){
 function ouvrirMenu(){
  scrollTo(0,0);
  const t=document.createElement("nav");t.id="tiroir";t.setAttribute("aria-label","Menu");
- t.innerHTML='<ul><li><button id="m-arch">Archives</button></li><li><button id="m-res">Réseaux</button></li><li><button id="m-pol">Politiques</button></li><li><button id="m-mode">'+$("#mode").textContent+'</button></li></ul><div><form novalidate><input type="email" placeholder="Ton e-mail" aria-label="Ton adresse e-mail" autocomplete="email" enterkeyhint="send"><button aria-label="Envoyer mon e-mail">→</button></form><p id="m-msg" role="status"></p></div>';
+ t.innerHTML='<ul><li><button id="m-arch" disabled style="opacity:.4">Archives</button></li><li><button id="m-res">Réseaux</button></li><li><button id="m-pol">Politiques</button></li><li><button id="m-mode">'+$("#mode").textContent+'</button></li></ul><div><form novalidate><input type="email" placeholder="Ton e-mail" aria-label="Ton adresse e-mail" autocomplete="email" enterkeyhint="send"><button aria-label="Envoyer mon e-mail">→</button></form><p id="m-msg" role="status"></p></div>';
  const an=$("#annonce");t.style.top=an&&!an.hidden?an.getBoundingClientRect().bottom+"px":"0px";
  t.style.paddingTop=($("header").offsetHeight+24)+"px";
  document.body.appendChild(t);document.documentElement.classList.add("tiroir");document.body.style.overflow="hidden";$("#burger").textContent="✕";
